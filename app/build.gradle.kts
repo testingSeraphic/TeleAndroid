@@ -103,7 +103,7 @@ publishing {
         create("bar", MavenPublication::class) {
             groupId = "tele"
             artifactId = "com.telemechanic.consu"
-            version = "1.0.4"
+            version = "1.0.8"
             artifact("$buildDir/outputs/aar/app-release.aar")
         }
     }
@@ -115,4 +115,8 @@ publishing {
 tasks.named("publishBarPublicationToMavenLocal") {
     dependsOn(tasks.named("bundleReleaseAar"))
     mustRunAfter(tasks.named("bundleReleaseAar"))
+}
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
 }
